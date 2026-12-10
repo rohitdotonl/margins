@@ -1,0 +1,15 @@
+---
+layout: base.njk
+pagination:
+  data: collections.websites
+  size: 1
+  alias: website
+permalink: "/links/{{ website.domain }}/index.html"
+eleventyComputed:
+  title: "Entries from {{ website.domain }}"
+---
+{% from 'note-links.njk' import backLink %}
+<h1>{{ website.domain }}</h1>
+<p>{{ website.notes.length }} {% if website.notes.length == 1 %}entry{% else %}entries{% endif %} linking to this website.</p>
+{% for note in website.notes %}{% include 'entry.njk' %}{% endfor %}
+<p>{{ backLink('/', 'Latest entries', true) }}</p>

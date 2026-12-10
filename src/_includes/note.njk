@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+{% from 'note-links.njk' import originalLink, websiteTag, noteDate, backLink %}
+<article class="content">
+  <header class="content-header">
+    <div class="note-heading">
+      <h1>{{ title }}</h1>
+    </div>
+    <p class="note-meta">{{ noteDate(date) }}{% if source %} · {{ originalLink(source, title) }} · {{ websiteTag(source, collections.notes) }}{% endif %}</p>
+  </header>
+  <div class="content-body">{{ content | safe }}</div>
+  <footer class="note-footer">
+    <p>{{ backLink('/', 'Latest entries', true) }}</p>
+  </footer>
+</article>

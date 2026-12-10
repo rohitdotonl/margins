@@ -1,0 +1,11 @@
+const {spawnSync} = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const mode = process.argv[2];
+const preview = mode === 'dev' || mode === 'preview';
+const root = path.join(__dirname, '..');
+fs.rmSync(path.join(root, preview ? '_preview' : '_site'), {recursive:true, force:true});
+const cli = path.join(root, 'node_modules/@11ty/eleventy/cmd.cjs');
+const args = [cli, ...(mode === 'dev' ? ['--serve', '--port=8081'] : [])];
+const result = spawnSync(process.execPath, args, {cwd:root, stdio:'inherit', env:{...process.env, MARGINS_PREVIEW:preview ? '1' : '0'}});
+process.exit(result.status ?? 1);

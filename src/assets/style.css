@@ -1,0 +1,340 @@
+:root {
+  --page-width: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.site-shell {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid;
+  text-align: left;
+  vertical-align: top;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 1px solid;
+}
+
+small,
+figcaption {
+  display: block;
+}
+
+.content-body figure {
+  margin: 1rem 0;
+}
+
+.content-body figure > :is(img, video) {
+  margin: 0 auto;
+}
+
+.content-body figure > figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.inline {
+  width: auto !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  margin-bottom: 2rem;
+}
+
+.site-logo {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.site-logo a {
+  text-decoration: none;
+}
+
+.site-logo a:hover,
+.site-logo a:focus-visible {
+  text-decoration: underline;
+}
+
+.site-nav,
+.post-meta {
+  margin: 0;
+}
+
+.site-main > :first-child,
+.content-body > :first-child {
+  margin-top: 0;
+}
+
+.content-header {
+  margin-bottom: 1.5rem;
+}
+
+.content-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.content-body > :last-child {
+  margin-bottom: 0;
+}
+
+.content-body > :is(h2, h3, h4) {
+  margin-top: 2rem;
+}
+
+.content-body img {
+  max-height: 80vh;
+  object-fit: contain;
+  margin: 1rem auto;
+}
+
+.content-body video {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  max-height: 55vh;
+  height: auto;
+  margin: 1rem auto;
+}
+
+.signup-shell {
+  margin: 2rem 0;
+}
+
+.signup-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 24rem;
+}
+
+.signup-form input,
+.signup-form button {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+@media (max-width: 40rem) {
+  .site-shell {
+    padding: 1rem 0.875rem 3rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+  }
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Reading entries use the main site's content layout. */
+.reading-note {
+  margin: 3rem 0;
+}
+
+.note-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.content-header .note-heading > :is(h1, h2) {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.note-footer {
+  margin-top: 1.5rem;
+}
+
+.note-meta {
+  margin: 0.25rem 0 0;
+}
+
+.note-meta,
+.note-footer {
+  font-size: 0.875rem;
+}
+
+/* Keep reading text primary and supporting details quiet. */
+.note-meta,
+.note-footer {
+  color: #666;
+}
+
+.note-meta a,
+.note-footer a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.note-meta a:hover,
+.note-footer a:hover,
+.note-meta a:focus-visible,
+.note-footer a:focus-visible {
+  color: #222;
+}
+
+.note-footer p {
+  margin: 0.5rem 0 0;
+}
+
+.reading-note {
+  border-top: 1px solid #c4c4c4;
+  padding-top: 2rem;
+}
+
+@media (max-width: 40rem) {
+  .site-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .reading-note {
+    margin-block: 2rem;
+    padding-top: 1.25rem;
+  }
+
+  .reading-note .content-header {
+    margin-bottom: 1rem;
+  }
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.entry-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.feed-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.feed-copy a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.copy-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feed-copy button {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+}
+
+.feed-copy button:not([hidden]) {
+  display: inline-block;
+}
+
+.copy-status {
+  color: #666;
+  font-size: 0.8125rem;
+}
+
+.copy-status:empty {
+  margin: 0;
+}
+
+/* Lower icons to the text’s visual base, with consistent spacing on either side. */
+.icon {
+  display: inline-block;
+  font-size: 0.875em;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.18em;
+}
+
+.icon-link {
+  white-space: nowrap;
+}
+
+.icon-before {
+  margin-inline-end: 0.45em;
+}
+
+.icon-after {
+  margin-inline-start: 0.45em;
+}
+
+.original-link-icon {
+  display: inline-block;
+  padding-inline: 0.35em;
+}
+
+.outbound-icon {
+  font-size: 0.65em;
+  color: #666;
+}
+
+.note-meta .outbound-icon {
+  font-size: 0.875em;
+}
+
+.feed-icon {
+  vertical-align: -0.09em;
+}
