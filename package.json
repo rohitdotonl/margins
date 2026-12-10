@@ -1,0 +1,17 @@
+{
+  "name": "margins",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/build.cjs dev",
+    "build": "node scripts/build.cjs",
+    "build:preview": "node scripts/build.cjs preview",
+    "new": "node scripts/new-note.cjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.2",
+    "@11ty/eleventy-plugin-rss": "2.0.4",
+    "posthtml-parser": "^0.11.0",
+    "posthtml-render": "^3.0.0"
+  }
+}

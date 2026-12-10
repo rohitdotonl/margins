@@ -1,0 +1,14 @@
+{% from 'icons.njk' import icon %}
+{% macro websiteTag(source, notes) -%}
+  {% if source %}
+    {% set count = (notes | notesFrom(source)).length %}
+    {% set host = source | domain %}
+    {% set label = count ~ (' entry from ' if count == 1 else ' entries from ') ~ host %}
+    <a class="website-tag" href="/links/{{ host }}/">{{ label }}</a>
+  {% endif %}
+{%- endmacro %}
+{% macro noteDate(date) %}<time datetime="{{ date | isoDate }}" data-entry-date>{{ date | displayDate }}</time>{% endmacro %}
+{% macro originalLink(source, title, iconOnly = false) -%}
+<a class="original-link icon-link{% if iconOnly %} original-link-icon{% endif %}" href="{{ source }}"{% if iconOnly %} title="Open original"{% endif %} aria-label="Open original: {{ title }} (opens in a new tab)">{% if not iconOnly %}Open original{% endif %}{{ icon('external', 'outbound-icon' if iconOnly else 'icon-after') }}</a>
+{%- endmacro %}
+{% macro backLink(url, label, followHistory = false) -%}<a class="back-link icon-link" href="{{ url }}"{% if followHistory %} data-reading-back{% endif %}>{{ icon('back', 'icon-before') }}<span>{{ label }}</span></a>{%- endmacro %}

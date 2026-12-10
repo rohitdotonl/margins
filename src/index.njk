@@ -1,0 +1,18 @@
+---
+layout: base.njk
+permalink: "{% if pagination.pageNumber == 0 %}/index.html{% else %}/page/{{ pagination.pageNumber + 1 }}/index.html{% endif %}"
+eleventyComputed:
+  title: "{% if pagination.pageNumber > 0 %}Older entries{% endif %}"
+---
+{% if pagination.pageNumber == 0 %}
+<p>These are my notes and highlights in the margins of books, blogs, and other good reads.</p>
+{% else %}
+<h1>Older entries</h1>
+{% endif %}
+{% for note in entries %}{% include 'entry.njk' %}{% else %}<p>No entries yet.</p>{% endfor %}
+{% if pagination.href.previous or pagination.href.next %}
+<nav class="entry-pagination" aria-label="Entry pages">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}" rel="prev">← Newer entries</a>{% endif %}
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}" rel="next">Older entries →</a>{% endif %}
+</nav>
+{% endif %}

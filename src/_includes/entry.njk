@@ -1,0 +1,10 @@
+{% from 'note-links.njk' import originalLink, noteDate %}
+<article class="content reading-note">
+  <header class="content-header">
+    <div class="note-heading">
+      <h2><a href="{{ note.url }}">{{ note.data.title }}</a></h2>
+    </div>
+    <p class="note-meta">{{ noteDate(note.data.date) }}{% if note.data.source %} · {{ originalLink(note.data.source, note.data.title, true) }}{% endif %}</p>
+  </header>
+  <div class="content-body">{{ note.templateContent | safe }}</div>
+</article>

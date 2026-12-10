@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Subscribe
+permalink: /subscribe/
+---
+{% from 'icons.njk' import icon %}
+<h1>Subscribe</h1>
+<p>Follow Margins in an RSS reader to get new entries in full. Copy this link into your reader:</p>
+<div class="feed-copy">
+  <a id="feed-address" href="/feed.xml">{{ site.url }}/feed.xml</a>
+  <span class="copy-controls">
+    <button type="button" id="copy-feed" hidden>{{ icon('copy', 'icon-before') }}<span>Copy feed link</span></button>
+    <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+  </span>
+</div>
+<p>This feed is separate from <a href="https://rohit.onl">my main blog</a>.</p>
+<script src="/assets/copy-feed.js" defer></script>
