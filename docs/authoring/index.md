@@ -21,7 +21,7 @@ Write commentary below the front matter. Use Markdown `>` for a quotation and in
 
 `npm run dev` starts http://localhost:8081 in `_preview`. `npm run build:preview` also writes `_preview`. Production output is kept separate in `_site`. Drafts and future notes are excluded from all output, including individual pages, reading lists, and feeds. Remove `draft: true` to preview your real note. Restart the development server when a scheduled note becomes due. Watch rebuilds preserve valid note, website-group, and pagination pages. After a successful build, routes no longer needed by the published collection are removed. Avoid running `build:preview` while the development server is using the same `_preview` directory; stop it first, or use `build` to validate production output separately.
 
-`npm run build` cleans and writes production output to `_site`. A build with no published notes shows an empty notebook and a valid empty feed. The build does not publish anything. Netlify publishes the `_site` directory using the settings in `netlify.toml`. There is no remote fetching during a build.
+`npm run build` cleans and writes production output to `_site`. A build with no published notes shows an empty notebook and a valid empty feed. There is no remote fetching during a build. Push to `main` to publish. GitHub Actions runs the tests, builds the site, and deploys `_site` to Cloudflare Workers. Check the **Deploy to Cloudflare** workflow to see whether the update is live.
 
 ## Site behavior
 

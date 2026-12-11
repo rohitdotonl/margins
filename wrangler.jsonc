@@ -1,0 +1,10 @@
+{
+  "name": "margins",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "routes": [{ "pattern": "margins.rohit.onl", "custom_domain": true }],
+  "assets": {
+    "directory": "_site",
+    "not_found_handling": "404-page"
+  }
+}

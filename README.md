@@ -14,4 +14,4 @@ Local preview: http://localhost:8081.
 - `npm test`: publishing behavior checks.
 - `npm run new -- "Title" "https://example.com/article"`: create a draft.
 
-See [the authoring handbook](docs/authoring/index.md). Netlify serves the `_site` build at [margins.rohit.onl](https://margins.rohit.onl/).
+See [the authoring handbook](docs/authoring/index.md). Cloudflare Workers serves the `_site` build at [margins.rohit.onl](https://margins.rohit.onl/).

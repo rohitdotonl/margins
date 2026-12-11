@@ -1,6 +1,7 @@
 node_modules/
 _site/
 .netlify/
+.wrangler/
 .env*
 _preview/
 mockups/
